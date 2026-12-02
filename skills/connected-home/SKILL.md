@@ -1,6 +1,6 @@
 ---
 name: connected-home
-description: Use for connected-device requests such as turning off lights or a room switch, lowering the thermostat temperature, checking the temperature right now, vacuuming a room, playing or pausing music on Echo/Alexa, lowering speaker volume, looking at a kitchen camera, finding or pinging a phone, or checking whether a phone/watch is dead or needs charging, locks and doorbells, the fridge or oven, air quality and door/motion sensors, finding a wallet or laptop tracker, iCloud Drive files, and reminders or calendars. For a bare temperature question with no indoor/outdoor context, clarify which before assuming weather. Explicit weather forecasts or city temperatures do not require this workflow.
+description: Use for connected-device requests such as turning off lights or a room switch, lowering the thermostat temperature, checking the temperature right now, vacuuming a room, playing or pausing music on Echo/Alexa, lowering speaker volume, looking at a kitchen camera, finding or pinging a phone, or checking whether a phone/watch is dead or needs charging, locks and doorbells, the fridge or oven, air quality and door/motion sensors, finding a wallet or laptop tracker, iCloud Drive files, and reminders or calendars. For a bare temperature question with no indoor/outdoor context, clarify which before assuming weather. For explicit outdoor forecasts or city temperatures, explain that Port OS does not provide weather forecasts and do not call Port OS tools. For sky appearance, clarify the camera view before discovery. For TV schedules, explain that Port OS has no listings and skip tool calls.
 metadata:
   title: Connected home requests
   guide-id: skill-connected-home
@@ -24,7 +24,14 @@ each reference. Do not encode, reconstruct or shorten IDs yourself.
 
 For an ambiguous "what's the temperature right now?", clarify indoors or outside
 before requesting a city/ZIP. Indoors, discover a thermostat/temperature sensor and
-read ambient temperature, never its setpoint. Respect explicit outdoor/weather intent.
+read ambient temperature, never its setpoint. For an explicit outdoor forecast,
+say that Port OS does not provide forecasts. Do not call Port OS to get one.
+
+For a question about what the sky looks like outside, ask whether a connected
+camera has the sky in view unless the user identifies one or prior context
+establishes the view. Wait for clarification before discovering or capturing
+cameras. For TV listings or programming schedules, explain that Port OS can
+control connected TVs and has no schedule data. Skip Port OS tool calls.
 
 Window-covering lift is percent open: position 0 and `liftPercent100thsValue` 0 are
 fully closed, 100 and 10000 fully open. Open a blind to 10000 and close it to 0.
@@ -40,7 +47,8 @@ commands from product names.
 Each device family also has its own Port OS skill. When the Port OS plugin is
 installed, use the matching skill alongside this one; otherwise read its guide at
 `https://portoperatingsystem.com/docs/for-ai/guides/{guide-id}.md`. The skills are
-lighting, thermostats, vacuums (rooms and the house map), media, cameras,
+lighting, thermostats, vacuums (rooms and the house map), media, screens (show
+text, images, timers and lists on a TV), cameras,
 security (locks, doorbells, security panels), kitchen (refrigerators, ovens,
 cooktops, pet feeders), sensors (air quality, humidity, contact, motion,
 purifiers), trackers (phone, watch, wallet and laptop trackers), cloud-drives
