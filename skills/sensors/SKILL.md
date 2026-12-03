@@ -7,7 +7,7 @@ metadata:
   capabilities: air-quality-sensor temperature-sensor humidity-sensor contact-sensor motion-sensor fan-control
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 22
+  last-modified: 2026, october, 22
 ---
 
 # Read air quality, humidity, contact and motion sensors

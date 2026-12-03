@@ -7,7 +7,7 @@ metadata:
   capabilities: reminders-provider calendar-provider
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 22
+  last-modified: 2026, october, 22
 ---
 
 # Read and change reminders and calendars

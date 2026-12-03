@@ -7,7 +7,7 @@ metadata:
   capabilities: media-player media-queue media-playlist media-search speaker content-launcher application-launcher keypad-input touch-input snapshot
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, november, 2
+  last-modified: 2026, november, 2
 ---
 
 # Control media playback

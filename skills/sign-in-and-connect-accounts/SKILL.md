@@ -6,7 +6,7 @@ metadata:
   guide-id: sign-in-and-connect-accounts
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 20
+  last-modified: 2026, october, 20
 ---
 
 # Sign in and connect your accounts

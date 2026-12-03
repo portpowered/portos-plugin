@@ -7,7 +7,7 @@ metadata:
   capabilities: robotic-vacuum-cleaner cleaning-mode
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 25
+  last-modified: 2026, december, 2
 ---
 
 # Control vacuums and cleaning rooms
@@ -45,7 +45,7 @@ A script must never send the next move before the previous result arrives. Each 
 import json, os, sys, urllib.request, uuid
 
 BASE = os.environ.get("PORTOS_API", "https://api.portoperatingsystem.com")
-TOKEN = os.environ["PORTOS_TOKEN"]            # OAuth access token with the message:send scope
+TOKEN = "YOUR_ACCESS_TOKEN"                   # OAuth access token with the message:send scope; never commit a real one
 ENDPOINT = os.environ["VACUUM_ENDPOINT_ID"]   # full id of the robot endpoint that declares remote-control
 CAPABILITY = "port1/systems/zero/capability-interfaces/"
 

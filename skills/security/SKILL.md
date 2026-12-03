@@ -7,7 +7,7 @@ metadata:
   capabilities: lock doorbell security-panel security-pin alarm
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 30
+  last-modified: 2026, october, 30
 ---
 
 # Check and control door locks, doorbells and security panels

@@ -6,7 +6,7 @@ metadata:
   guide-id: managing-simulators
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 16
+  last-modified: 2026, october, 16
 ---
 
 # Manage simulator devices

@@ -6,7 +6,7 @@ metadata:
   guide-id: skill-connected-home
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, november, 2
+  last-modified: 2026, november, 2
 ---
 
 # Connected home requests

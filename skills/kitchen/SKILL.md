@@ -7,7 +7,7 @@ metadata:
   capabilities: refrigerator oven cooktop microwave-oven extractor-hood dishwasher pet-feeder
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, november, 2
+  last-modified: 2026, november, 2
 ---
 
 # Check refrigerators, ovens and cooking appliances

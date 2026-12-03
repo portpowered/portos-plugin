@@ -2,6 +2,8 @@
 
 Connect Claude, ChatGPT or Codex to your existing smart home devices from Philips, Sonos, SmartThings and many others through the Port OS Smart Home plugin.
 
+![Port OS connects ChatGPT and Claude to the devices in your home](assets/screenshots/01-hero.webp)
+
 Port OS Smart Home is a cloud service that lets you and your agents work with your devices in your home, or from anywhere else in the world.
 
 Use it in ChatGPT on the web or desktop, and in Codex. The OpenAI package
@@ -27,6 +29,14 @@ Port OS supports such functions as:
 9. Check my calendar and display it on the TV
 
 Port OS exposes APIs in REST, MCP and other forms.
+
+![How it works: your AI client reaches Port OS over remote MCP with OAuth sign-in, and Port OS routes each command to the provider for your device](assets/screenshots/02-how-it-works.webp)
+
+![Send the vacuum to the living room: rooms come from the vacuum's own map](assets/screenshots/03-vacuum-map.webp)
+
+![Goodnight: lights off, door locked, vacuum out](assets/screenshots/04-goodnight.webp)
+
+![One endpoint, your rooms, OAuth sign-in and simulators](assets/screenshots/05-features.webp)
 
 Port OS exposes APIs that allow agents to find your devices, check their state and control supported capabilities. Access follows the permissions you approve, with granular authorization per agent, device, person and capability.
 

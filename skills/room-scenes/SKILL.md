@@ -7,7 +7,7 @@ metadata:
   capabilities: scene
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 31
+  last-modified: 2026, october, 31
 ---
 
 # Save and recall room scenes

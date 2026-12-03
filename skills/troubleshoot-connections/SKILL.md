@@ -6,7 +6,7 @@ metadata:
   guide-id: troubleshooting
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 8
+  last-modified: 2026, october, 8
 ---
 
 # Recover from connection and device failures

@@ -7,7 +7,7 @@ metadata:
   capabilities: thermostat temperature-sensor
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 25
+  last-modified: 2026, october, 25
 ---
 
 # Control thermostat settings

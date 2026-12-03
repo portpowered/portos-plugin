@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <title>Port OS</title>
+  <g transform="translate(16 16) scale(9.3333)">
+    <path d="M2 12C5.84615 5.69868 14.2721 -0.66958 18.1538 8.84911L22 6.48567V11.9998" stroke="#ffda36" stroke-width="2.2"/>
+    <path d="M2 12C5.84615 18.3012 14.2721 24.6693 18.1538 15.1508L22 17.5142V12.0002" stroke="#ffda36" stroke-width="2.2"/>
+    <path d="M12 10L5 15L11.5 12L16 14.5L21.5 9.5L16 12.5L12 10Z" fill="#ffda36"/>
+  </g>
+</svg>

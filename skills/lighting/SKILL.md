@@ -7,7 +7,7 @@ metadata:
   capabilities: power brightness color color-temperature scene
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, november, 5
+  last-modified: 2026, november, 5
 ---
 
 # Control lights

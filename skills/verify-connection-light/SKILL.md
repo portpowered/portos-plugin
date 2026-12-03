@@ -6,7 +6,7 @@ metadata:
   guide-id: quickstart
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 25
+  last-modified: 2026, october, 25
 ---
 
 # Verify the connection and control one light

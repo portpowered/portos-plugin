@@ -6,7 +6,7 @@ metadata:
   guide-id: access-key-sign-in
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last modified: 2026, october, 28
+  last-modified: 2026, october, 28
 ---
 
 # Sign in with a website access key
