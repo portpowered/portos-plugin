@@ -60,9 +60,9 @@ What `control` can do depends on the devices and services you linked. In plain w
   deletes lock PINs.
 - **Moves physical things:** lights, thermostats, vacuums, blinds, ovens, pet
   feeders and other appliances.
-- **Costs money:** no tool pays or buys anything. Generating an image or music
-  runs on the provider account you linked, such as fal.ai, and that provider
-  may charge you for it.
+- **Costs money:** no tool pays or buys anything. The server also refuses AI
+  image, music and speech generation, so it never spends credit on an AI
+  provider you linked, such as fal.ai.
 
 The tool descriptions and bundled skills tell Claude to ask you first before it unlocks a door,
 disarms a panel, changes a lock PIN, deletes files, reminders or groups, or
