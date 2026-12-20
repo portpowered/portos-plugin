@@ -3,6 +3,7 @@ name: sign-in-with-access-key
 description: Use this guide when someone needs to sign in to the website with an access key instead of Google, or to revoke one.
 metadata:
   title: Sign in with a website access key
+  page-description: "Create a website access key so a trusted person or plugin reviewer can sign in to your Port OS account without Google, and revoke it later."
   guide-id: access-key-sign-in
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team

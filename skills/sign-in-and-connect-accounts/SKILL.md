@@ -3,6 +3,7 @@ name: sign-in-and-connect-accounts
 description: Use this guide when a customer wants to sign in, connect device accounts and let their AI use them.
 metadata:
   title: Sign in and connect your accounts
+  page-description: "Sign in to Port OS with Google, connect your device accounts such as Spotify, and choose what your AI is allowed to do."
   guide-id: sign-in-and-connect-accounts
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team

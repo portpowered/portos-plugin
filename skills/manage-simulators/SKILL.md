@@ -3,6 +3,7 @@ name: manage-simulators
 description: Use this guide when the customer wants to create a simulator device to test a capability without real hardware.
 metadata:
   title: Manage simulator devices
+  page-description: "Create a simulated light or vacuum in Port OS to test device control without real hardware, then switch it on and off or clean its rooms."
   guide-id: managing-simulators
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team

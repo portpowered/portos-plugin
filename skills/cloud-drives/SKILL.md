@@ -3,6 +3,7 @@ name: cloud-drives
 description: Use this guide when the customer wants to list, find, read, upload, download, rename, move or delete files in a connected cloud drive, such as iCloud Drive, a family drive or iCloud Photos.
 metadata:
   title: Browse and manage cloud drive files
+  page-description: "Browse, upload, download, rename, move and delete files in iCloud Drive, a family drive or iCloud Photos through Port OS."
   guide-id: cloud-drives
   capabilities: filesystem-provider
   content-authorship: HUMAN_MIXED_WITH_AI
@@ -20,6 +21,8 @@ The full paging, upload and cleanup rules are in the Port OS task guide `portos:
 - Browse with `list-folder` and follow `nextCursor` until the listing is complete. Keep the account, library and cursor together.
 - The interface has no search command. To search, list the folder or album and filter the results yourself, and say how much you covered.
 - Download by `fileId` and fetch the returned URI to inspect the real contents. Do not put signed URLs in summaries. The iCloud adapter limits Drive transfers to 10 MiB.
+- Photo libraries list newest first. `list-folder` takes `createdAfter` (inclusive) and `createdBefore` (exclusive) for a date range such as last week's photos, where the date is the date taken. A provider that cannot filter by date rejects the request, so list and filter yourself instead.
+- For a photo to show on a TV or phone, send `download-file` with `variant` `MEDIUM`, a screen-sized JPEG of a few hundred KB. A provider without that rendition rejects `MEDIUM`; it never returns the original instead.
 - There is no copy between filesystems. Over MCP a Drive download larger than about 192 KiB fails with `EVENT_PAYLOAD_TOO_LARGE` because of the 256 KiB MCP response limit, and nothing changes. Report that file as not transferred and skip retrying it over MCP.
 - Upload the real bytes as base64 with the destination folder, name and MIME type. An existing name is rejected and the file is left untouched.
 

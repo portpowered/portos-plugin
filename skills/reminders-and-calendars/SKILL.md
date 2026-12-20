@@ -1,10 +1,11 @@
 ---
 name: reminders-and-calendars
-description: Use this guide when the customer asks about iCloud reminders, a shopping list, what is due or overdue, or calendar events.
+description: Use this guide when the customer asks about iCloud reminders, a shopping list, what is due or overdue, calendar events, or iCloud Notes.
 metadata:
   title: Read and change reminders and calendars
+  page-description: "Read and change iCloud reminders, calendar events and notes through Port OS, including shopping lists and what is due or overdue."
   guide-id: reminders-and-calendars
-  capabilities: reminders-provider calendar-provider
+  capabilities: reminders-provider calendar-provider notes-provider
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
   last-modified: 2026, october, 22
@@ -12,7 +13,7 @@ metadata:
 
 # Read and change reminders and calendars
 
-Find reminders with a query for a reminders provider, such as iCloud, across every authorized account. Ignore generic plugin catalogs and old unrouted records. Fetch the exact schema from [the directory](https://portoperatingsystem.com/docs/for-ai/capability-interfaces.md) before you send, and use only the commands the route declares. Do not substitute a ChatGPT scheduled task for a named service.
+Find reminders with a query for a reminders provider, such as iCloud, across every authorized account. Ignore generic plugin catalogs and old unrouted records. Fetch the exact schema from [the directory](https://portoperatingsystem.com/docs/for-ai/capability-interfaces.md) before you send, and use only the commands the route declares. Do not substitute your own task for a named service.
 
 ## Reminders
 
@@ -24,6 +25,10 @@ The `reminders-provider` interface declares `list-reminders`, `create-reminder`,
 
 ## Calendars
 
-A `calendar-provider` interface exists, but it is a gap. It declares one message, `list-events`, with an empty request, and a response of events that carry only an ID, title, location, description and an all-day flag. The event schema has no start or end time, and the request has no date filter. No real calendar plugin implements it, only the simulators. If the customer has no calendar endpoint, say that calendar access is not available yet. Do not guess commands such as create-event, and do not read a date out of a title.
+Discover an authorized `calendar-provider` route. Use `list-calendars` to find a calendar ID and `list-events` to read events. Supply `startDate` and `endDate` together as inclusive local dates and use an IANA `timeZone` when the customer has a known time zone. The iCloud Calendar route defaults to seven days starting today and accepts ranges up to 31 days. Use the returned date-only fields for all-day events. An all-day end date is exclusive.
+
+## Notes
+
+Discover an authorized `notes-provider` route. Use `list-note-folders` to find a folder ID, `list-notes` to find a note, and `get-note` with its ID to read the plain-text body. Follow `nextCursor` with the same selection, including when a page contains no matches. Report any access error returned for a protected note.
 
 Read [authorization rules](https://portoperatingsystem.com/docs/for-ai/guides/authorization-rules.md) and [async outcomes](https://portoperatingsystem.com/docs/for-ai/guides/using-the-api.md).

@@ -3,6 +3,7 @@ name: manage-devices
 description: Use this guide when the customer wants to rename a device, change its availability or find it by name.
 metadata:
   title: Manage device names and availability
+  page-description: "Rename a device, enable or disable it, and find it by name in Port OS, through your AI or the API."
   guide-id: managing-devices
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team

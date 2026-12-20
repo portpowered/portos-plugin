@@ -3,11 +3,12 @@ name: lighting
 description: Control lights, lamp switches/plugs and room scenes; power, targets, disambiguation, failures, brightness, color, scenes and timing.
 metadata:
   title: Control lights
+  page-description: "Control lights, lamp switches and plugs from your AI or the Port OS API: power, brightness, color, scenes and timing, for one light or a room."
   guide-id: lighting
   capabilities: power brightness color color-temperature scene
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last-modified: 2026, november, 5
+  last-modified: 2026, december, 14
 ---
 
 # Control lights
@@ -62,16 +63,17 @@ People asking for lights want a quick answer.
 - **A command to many lights:** when it is accepted, say "Okay", even if some lights did not take it. List per-light results only when the user asks, or when nothing was accepted. Keep the results, so you can say which lights failed and why when asked.
 - **A command to one light:** when it fails, say why in plain words from the error. For example, `UNREACHABLE` or `ENDPOINT_UNREACHABLE` (423) means the light is offline even if old readings say otherwise, and a permission error means the connection needs access.
 - **Unknown state:** missing readings do not mean off. `PROVIDER_NO_STATE` means unknown: send the command once, and report it as unconfirmed if a requested check fails.
+- **Inactive in the current mode:** `NOT_SUPPORTED_IN_CURRENT_MODE` on a reading means the light's current mode has no such value, which is a known answer: a light showing a color has no white temperature, and one showing white has no color. Its `details.currentMode` names the mode. Describe the light by the reading it does have; a command for the other mode (`set-color`, or a white temperature) switches the light into that mode.
 - **Unclear outcomes:** after an ambiguous transport failure, including HTTP 404 or a timeout, never repeat `control` on your own; even the same key can dispatch again without a receipt. Read a known receipt with `GET /message-requests/{id}` or fresh state first. An authorized retry keeps the key and exact arguments, including wait mode. Never repeat a relative change such as `adjust-brightness` after an unclear result.
 
 ## 5. Brightness
 
-`set-brightness` takes `{"brightness": <0 to 100>}` in percent. `adjust-brightness` takes `{"brightnessDelta": <-100 to 100>}` percentage points and works only where the device declares it separately. Use the adjust message for "a bit brighter" or "dimmer" when declared; otherwise read the current brightness with `expand` and set a value below it to dim or above it to brighten. For several lights, pick one value below the lowest reading (or above the highest) and send one command to all of them; a light whose reading you have is never unknown. A light that is off cannot dim, so when every light is off, say so instead of sending a command. Some lights do not respond below a minimum brightness; if a low setting fails, suggest a slightly higher value or turning it off.
+`set-brightness` takes `{"brightness": <0 to 100>}` in percent. `adjust-brightness` takes `{"brightnessDelta": <-100 to 100>}` percentage points and works only where the device declares it separately. Use the adjust message for "a bit brighter" or "dimmer" when declared; otherwise read the current brightness with `expand` and set a value below it to dim or above it to brighten. For several lights, pick one value below the lowest reading (or above the highest) and send one command to all of them; a light whose reading you have is never unknown. A light that is off cannot dim, so when every light is off, say so instead of sending a command. On a light showing a color, brightness changes only that color's brightness and keeps its hue and saturation. Some lights do not respond below a minimum brightness; if a low setting fails, suggest a slightly higher value or turning it off.
 
 ## 6. Color temperature and color
 
 - **Kelvin:** `set-color-temperature` takes `{"colorTemperatureInKelvin": <1000 to 10000>}`, only where the device declares Kelvin control. Rough guide: warm white 2000, soft white 2500, white 4000, daylight 5500, cool white 7000.
-- **Relative white:** `set-relative-color-temperature` takes `{"percent": <0 to 100>}`, from warmest to coolest within the device's own range, for example Tuya whites. Relative values do not map to Kelvin without calibration.
+- **Relative white:** `set-relative-color-temperature` takes `{"percent": <0 to 100>}`, from warmest to coolest within the device's own range, for example Tuya whites. Relative values do not map to Kelvin without calibration. On a colour light it switches the light from color to white output.
 - **Steps:** `increase-color-temperature` and `decrease-color-temperature` move one step cooler or warmer with `{}`.
 - **Color:** `set-color` takes `{"color":{"hue":<0 to 360>,"saturation":<0 to 100>,"brightness":<0 to 100>}}`. Hue is in degrees: 0 red, 120 green, 240 blue. Saturation 0 is white.
 
@@ -108,6 +110,7 @@ The user is in the room and sees the lights change, so a fast "Okay" matters mor
 
 - Use `waitForResult: false` for power, brightness and color writes. Report accepted or pending and stop. Do not poll, fresh-read or open cards after an ordinary command.
 - Use `waitForResult: true` only when the user needs a reply from the device, such as saving a scene.
+- If the user says a light did not change after a QUEUED reply, send the same absolute command once with a new `idempotencyKey` and `waitForResult: true`. QUEUED only means dispatched; the waited result shows whether the device refused it and why. Follow that error instead of guessing from state reads, and never resend relative changes such as `adjust-brightness`.
 - Fresh-read state only when the user asks whether lights are on or asks you to check. Use the declared expansions with `forceDeviceAttributeQuery: true`, and describe only what you observed. QUEUED and IN_PROGRESS requests can have empty result lists.
 - Reuse what this conversation already knows (rooms, groups, which plugs are lamps) instead of discovering it again.
 - One command for a room also makes its lights change together. Separate commands make them change one by one, and each adds a round trip.

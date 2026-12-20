@@ -3,6 +3,7 @@ name: security
 description: Use this guide when the customer wants to lock or unlock a door, check whether a door is locked, see a doorbell ring, or arm or disarm a security panel.
 metadata:
   title: Check and control door locks, doorbells and security panels
+  page-description: "Lock and unlock doors, check whether a door is locked, see doorbell rings, and arm or disarm a security panel through Port OS."
   guide-id: security
   capabilities: lock doorbell security-panel security-pin alarm
   content-authorship: HUMAN_MIXED_WITH_AI
@@ -29,6 +30,10 @@ The `doorbell` interface declares one outgoing event, `doorbell.chime`, with the
 ## Security panels and alarms
 
 `security-panel` declares `arm` and `disarm`, an `arm-state` of `ARMED_AWAY`, `ARMED_STAY`, `ARMED_NIGHT` or `DISARMED`, and alarm states for burglary, fire, carbon monoxide and water. Disarming, or sounding or silencing an `alarm` endpoint, changes real-world safety, so confirm it with the customer first. `arm` and `disarm` take an empty object body (`{}`); the schema has no mode field, so the panel picks its own arm mode, and the simulator arms to `ARMED_AWAY`. Verify `arm-state` afterward.
+
+A `security-pin` operation is answered by `pin-operation-result`, and only `APPLIED` means the vendor confirmed the change; `PENDING` is not done yet. Read the result with `query-operation` and the original correlation token, and list records with `query-pins` (page size up to 100). Results carry safe codes only, never credentials.
+
+Saved endpoint authorization (`authorization-requirements`, for example a camera or robot pattern) is set once in endpoint settings, and agents use the saved value automatically. Never ask for a PIN or pattern in chat, and never put one in an RTC payload, history or diagnostics. A Roborock pattern uses positions 1 to 9 in drawing order.
 
 ## Cameras as a security view
 

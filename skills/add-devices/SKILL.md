@@ -3,6 +3,7 @@ name: add-devices
 description: Use this guide when the customer wants to add devices by linking a provider account such as Google, Alexa or Tuya.
 metadata:
   title: Add devices through provider linking
+  page-description: "Link a provider account to add its devices to Port OS, then check which devices and actions are available through the plugin catalog."
   guide-id: adding-devices
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team

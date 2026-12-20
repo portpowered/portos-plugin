@@ -3,6 +3,7 @@ name: connected-home
 description: Use for connected-device requests such as turning off lights or a room switch, lowering the thermostat temperature, checking the temperature right now, vacuuming a room, playing or pausing music on Echo/Alexa, lowering speaker volume, looking at a kitchen camera, finding or pinging a phone, or checking whether a phone/watch is dead or needs charging, locks and doorbells, the fridge or oven, air quality and door/motion sensors, finding a wallet or laptop tracker, iCloud Drive files, and reminders or calendars. For a bare temperature question with no indoor/outdoor context, clarify which before assuming weather. For explicit outdoor forecasts or city temperatures, explain that Port OS does not provide weather forecasts and do not call Port OS tools. For sky appearance, clarify the camera view before discovery. For TV schedules, explain that Port OS has no listings and skip tool calls.
 metadata:
   title: Connected home requests
+  page-description: "Ask your AI for everyday home tasks such as lights, thermostat, vacuum, music, cameras, locks and finding a phone, all through Port OS."
   guide-id: skill-connected-home
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
@@ -79,12 +80,20 @@ forceDeviceAttributeQuery:true. Report STALE as last known state with sampledAt,
 never live or unknown; it cannot substantiate safety claims such as locked/off. Errored, missing, invalid or
 PROVIDER_NO_STATE readings mean unknown. PROVIDER_NO_STATE means the provider
 replied without an attribute value; this does not establish offline state: send the requested command once
-and report unconfirmed. Only UNREACHABLE or ENDPOINT_UNREACHABLE (423) means offline
+and report unconfirmed. NOT_SUPPORTED_IN_CURRENT_MODE on a reading means the
+value does not exist in the device's current mode (details.currentMode), such as
+white temperature while a light shows a color; that absence is itself a known state.
+Only UNREACHABLE or ENDPOINT_UNREACHABLE (423) means offline
 and rejected. Inspect snapshot pixels before describing a scene.
 Prefer one control call for a resolved action: a compact query for a whole-home
 selection or the logical group for a room. Reuse established scope and declarations;
 discover missing context only. Ordinary response-less writes use waitForResult:false.
 Report accepted/pending and stop; do not automatically poll or reread state.
+QUEUED only means dispatched: the device can still refuse the command. When the
+user says a command had no effect, send the same absolute command once more with a
+new idempotencyKey and waitForResult:true to see the device's answer, then report
+and follow its error. Never resend a relative change such as adjust-brightness;
+read state instead.
 Wait for requested data such as snapshots, SDP, searches and queue contents.
 Fresh-read when the user asks for state/verification, a relative action needs a
 current value, or an uncertain result needs diagnosis. Acceptance never proves a

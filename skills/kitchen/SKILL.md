@@ -3,6 +3,7 @@ name: kitchen
 description: Use this guide when the customer wants to check a refrigerator, freezer or oven, set an oven temperature, stop a supported oven, see whether a cooktop or microwave is running, or dispense a pet feeder portion.
 metadata:
   title: Check refrigerators, ovens and cooking appliances
+  page-description: "Check refrigerators, freezers and ovens, set an oven temperature, see if a cooktop or microwave is running, and dispense a pet feeder portion."
   guide-id: kitchen
   capabilities: refrigerator oven cooktop microwave-oven extractor-hood dishwasher pet-feeder
   content-authorship: HUMAN_MIXED_WITH_AI

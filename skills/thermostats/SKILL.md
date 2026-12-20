@@ -3,6 +3,7 @@ name: thermostats
 description: Use this guide when the customer wants to read or set a thermostat target, mode or temperature.
 metadata:
   title: Control thermostat settings
+  page-description: "Read and set your thermostat's target temperature and mode through Port OS, with units and limits kept as the device reports them."
   guide-id: thermostats
   capabilities: thermostat temperature-sensor
   content-authorship: HUMAN_MIXED_WITH_AI

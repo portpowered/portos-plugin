@@ -3,6 +3,7 @@ name: manage-groups
 description: Use this guide when the customer wants to create a group, change its members or control devices by group.
 metadata:
   title: Manage groups and membership
+  page-description: "Create groups, change their members and control devices by group, such as every light in a room, with your AI or the Port OS API."
   guide-id: managing-groups
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team

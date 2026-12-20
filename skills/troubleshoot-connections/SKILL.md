@@ -3,10 +3,11 @@ name: troubleshoot-connections
 description: Use this guide when a connection, a device command or a provider link fails and the customer needs the cause and a fix.
 metadata:
   title: Recover from connection and device failures
+  page-description: "Find the cause of a failed connection, device command or provider link, and follow the fix for each symptom, from expired sign-ins to missing scopes."
   guide-id: troubleshooting
   content-authorship: HUMAN_MIXED_WITH_AI
   author: Port OS Team
-  last-modified: 2026, october, 8
+  last-modified: 2026, december, 14
 ---
 
 # Recover from connection and device failures
@@ -26,6 +27,7 @@ First identify the failure boundary: documentation retrieval, registration, user
 | Provider credential expired | Ask the user to relink the provider account |
 | Stale/unavailable state | STALE is the last known state: report it with its timestamp. Errored or missing is unknown. Do not claim physical completion |
 | Lost command response | Recover existing receipt/readback; retry only under documented replay guarantees |
+| Command returned QUEUED but nothing changed | QUEUED only means dispatched. Send the same absolute command once with a new `idempotencyKey` and `waitForResult: true`; the device's error (for example `CONFLICT` with its reason) says what to fix. Never resend a relative change; read state instead |
 | Committed cleanup pending | Read the committed state/result before any retry |
 
 See [API behavior](https://portoperatingsystem.com/docs/for-ai/guides/using-the-api.md). Never include tokens, provider secrets or another user's private resources in diagnostics.
